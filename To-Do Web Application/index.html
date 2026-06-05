@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SCT_WD_4 | To-Do App</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">✦</span>
+        <h1>TOGGL</h1>
+      </div>
+      <div class="header-meta">
+        <span id="today-date"></span>
+        <span class="task-count-badge"><span id="pending-count">0</span> pending</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main">
+
+    <!-- Sidebar: Lists -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2>My Lists</h2>
+        <button id="add-list-btn" title="New List"><i class="fa fa-plus"></i></button>
+      </div>
+
+      <ul class="list-nav" id="list-nav">
+        <!-- Lists rendered by JS -->
+      </ul>
+
+      <div id="new-list-form" class="new-list-form hidden">
+        <input type="text" id="new-list-input" placeholder="List name..." maxlength="30"/>
+        <div class="form-row">
+          <button id="confirm-list-btn">Add</button>
+          <button id="cancel-list-btn" class="btn-ghost">Cancel</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Task Area -->
+    <section class="task-area">
+
+      <!-- Active List Title + Progress -->
+      <div class="task-header">
+        <div class="task-header-left">
+          <h2 id="active-list-title">All Tasks</h2>
+          <div class="progress-wrap">
+            <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+            <span id="progress-text">0 / 0 done</span>
+          </div>
+        </div>
+        <div class="task-header-right">
+          <select id="filter-select" title="Filter tasks">
+            <option value="all">All</option>
+            <option value="active">Active</option>
+            <option value="completed">Completed</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Add Task Form -->
+      <div class="add-task-card">
+        <div class="add-task-row">
+          <input type="text" id="task-input" placeholder="Add a new task…" maxlength="120"/>
+          <button id="add-task-btn"><i class="fa fa-plus"></i> Add Task</button>
+        </div>
+        <div class="add-task-meta">
+          <label>
+            <i class="fa fa-calendar-alt"></i>
+            <input type="datetime-local" id="task-datetime" title="Set date & time"/>
+          </label>
+          <label>
+            <i class="fa fa-layer-group"></i>
+            <select id="task-priority">
+              <option value="normal">Normal</option>
+              <option value="high">High Priority</option>
+              <option value="low">Low Priority</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <!-- Task List -->
+      <ul class="task-list" id="task-list">
+        <!-- Tasks rendered by JS -->
+      </ul>
+
+      <div class="empty-state hidden" id="empty-state">
+        <div class="empty-icon">📋</div>
+        <p>No tasks here yet.<br/>Add one above!</p>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- Edit Modal -->
+  <div class="modal-overlay hidden" id="modal-overlay">
+    <div class="modal">
+      <h3>Edit Task</h3>
+      <input type="text" id="edit-task-input" placeholder="Task title…" maxlength="120"/>
+      <label class="modal-label"><i class="fa fa-calendar-alt"></i> Date & Time</label>
+      <input type="datetime-local" id="edit-datetime"/>
+      <label class="modal-label"><i class="fa fa-flag"></i> Priority</label>
+      <select id="edit-priority">
+        <option value="normal">Normal</option>
+        <option value="high">High Priority</option>
+        <option value="low">Low Priority</option>
+      </select>
+      <div class="modal-actions">
+        <button id="save-edit-btn">Save Changes</button>
+        <button id="cancel-edit-btn" class="btn-ghost">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
